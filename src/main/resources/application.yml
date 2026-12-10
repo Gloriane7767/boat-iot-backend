@@ -1,12 +1,13 @@
 spring:
   application:
-    name: boat-iot-frontend
+    name: boat-iot-backend
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/sensorwatch
-    username: sensorwatch
-    password: sensorwatch
+    url: jdbc:postgresql://localhost:5432/boatiot
+    username: postgres
+    password: ${DB_PASSWORD}
 
   jpa:
     hibernate:
       ddl-auto: update
+    show-sql: true
