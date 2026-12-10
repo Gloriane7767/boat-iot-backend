@@ -1,6 +1,6 @@
 spring:
   application:
-    name: boat-iot-frontend
+    name: boat-iot-backend
 
   datasource:
     url: jdbc:postgresql://localhost:5432/sensorwatch
@@ -10,3 +10,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
