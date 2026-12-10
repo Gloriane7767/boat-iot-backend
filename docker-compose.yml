@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:16
+    container_name: sensorwatch-db
+    environment:
+      POSTGRES_DB: sensorwatch
+      POSTGRES_USER: sensorwatch
+      POSTGRES_PASSWORD: sensorwatch
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
