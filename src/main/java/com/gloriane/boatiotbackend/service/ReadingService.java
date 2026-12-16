@@ -1,5 +1,6 @@
 package com.gloriane.boatiotbackend.service;
 
+import com.gloriane.boatiotbackend.dto.ReadingEvent;
 import com.gloriane.boatiotbackend.dto.ReadingRequest;
 import com.gloriane.boatiotbackend.dto.ReadingResponse;
 import com.gloriane.boatiotbackend.entity.Device;
@@ -19,6 +20,7 @@ public class ReadingService {
     private final ReadingRepository readings;
     private final DeviceRepository devices;
     private final AlertEngine alertEngine;
+    private final LiveUpdatePublisher publisher;
 
     public List<ReadingResponse> history(Long deviceId) {
         if (!devices.existsById(deviceId)) {
@@ -42,7 +44,9 @@ public class ReadingService {
         r.setValue(value);
         Reading saved = readings.save(r);
 
-        alertEngine.evaluate(saved);   // step 6 will also publish the results over WebSocket
+        // Publish only AFTER saving, so clients never see data that isn't in the database
+        publisher.publishReading(ReadingEvent.from(saved));
+        alertEngine.evaluate(saved).forEach(publisher::publishAlert);
 
         return ReadingResponse.from(saved);
     }
